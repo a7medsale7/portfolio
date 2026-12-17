@@ -106,6 +106,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 CREDITS
 
-MalaebBooking card photo: "Green Football Field" by Jonathan Petersson, Pexels
-https://www.pexels.com/photo/green-football-field-399187/
-Pexels license: free to use, commercial use allowed, no attribution required. Credited here for the record. It is an illustrative photograph of a floodlit football pitch, not a screenshot of the MalaebBooking application.
+The MalaebBooking project preview is a mockup of a pitch-booking interface, designed and built for this page (no third-party screenshot or stock image). MalaebBooking itself is an API; the mockup stands in for a client UI.
