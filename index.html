@@ -548,10 +548,151 @@ button:focus-visible {
     body { background: #fff; color: #000; }
 }
 
+/* ---------- project cards as light surfaces ---------- */
+.projects { gap: clamp(18px, 2.4vw, 28px); }
+.projects .project,
+.projects .project:first-child {
+    background: #f2efe9;
+    color: #14130f;
+    border: 0;
+    border-radius: 22px;
+    padding: clamp(14px, 1.6vw, 20px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: clamp(20px, 2.6vw, 36px);
+    align-items: start;
+    box-shadow: 0 30px 70px -46px rgba(0, 0, 0, .95);
+    transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.projects .project:hover { transform: translateY(-3px); box-shadow: 0 40px 80px -46px #000; }
+.project-media {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #e4dfd5;
+    aspect-ratio: 16 / 10;
+}
+.project-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s var(--ease);
+}
+.projects .project:hover .project-media img { transform: scale(1.025); }
+.project-media-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: clamp(18px, 2.4vw, 30px);
+    background:
+        radial-gradient(120% 120% at 12% 8%, rgba(255, 75, 43, .1), transparent 60%),
+        repeating-linear-gradient(135deg, rgba(20, 19, 15, .05) 0 1px, transparent 1px 12px);
+}
+.project-media-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-bottom: 8px; }
+.project-media-title { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: #14130f; }
+.project-media-note { font-size: 13.5px; line-height: 1.5; color: #625d54; max-width: 34ch; }
+.project-body { display: grid; gap: 10px; align-content: start; padding: 6px 6px 6px 0; }
+.project-top { gap: 14px; align-items: baseline; }
+.project-num { color: #b8402a; font-weight: 700; }
+.project-name { color: #14130f; font-size: clamp(30px, 4.2vw, 54px); }
+.project-sub { color: #14130f; }
+.project-meta { color: #6f695f; }
+.project-blurb { font-size: clamp(15.5px, 1.35vw, 17px); line-height: 1.5; color: #2b2822; max-width: 44ch; }
+.projects .points { color: #4d483f; font-size: 14.5px; line-height: 1.55; max-width: 62ch; }
+.projects .stack li { color: #56514a; border-color: rgba(20, 19, 15, .16); background: rgba(255, 255, 255, .5); }
+.project-arrow { border-color: rgba(20, 19, 15, .22); color: #14130f; }
+.projects .project:hover .project-arrow { background: var(--accent); border-color: var(--accent); color: #14090a; transform: translate(2px, -2px); }
+.project-link { color: #14130f; border-color: rgba(20, 19, 15, .3); }
+.project-link:hover { color: #b8402a; border-color: #b8402a; }
+@media (max-width: 880px) {
+    .projects .project, .projects .project:first-child { grid-template-columns: 1fr; padding: 12px; border-radius: 18px; }
+    .project-body { padding: 4px 4px 8px; }
+    .project-media { aspect-ratio: 16 / 10; }
+}
+
+/* ---------- salesforce block ---------- */
+.sf {
+    margin-top: clamp(28px, 3.4vw, 44px);
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    padding: clamp(20px, 2.6vw, 32px);
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(18px, 2.6vw, 40px);
+    background: linear-gradient(160deg, rgba(255, 75, 43, .07), rgba(255, 75, 43, 0) 55%);
+}
+.sf-tag { display: flex; align-items: center; gap: 10px; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.sf-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.sf-title { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.05; letter-spacing: -.02em; margin-top: 12px; }
+.sf-note { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin-top: 10px; max-width: 34ch; }
+.sf-link { display: inline-block; margin-top: 14px; font-size: 13.5px; color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .2s ease, border-color .2s ease; }
+.sf-link:hover { color: var(--accent); border-color: var(--accent); }
+.sf-skills { display: grid; gap: 14px; align-content: start; }
+.sf-skill { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.sf-skill:first-child { padding-top: 0; border-top: 0; }
+.sf-skill dt { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.sf-skill dd { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+@media (max-width: 880px) { .sf { grid-template-columns: 1fr; } }
+
+/* ---------- scroll progress + custom cursor ---------- */
+.nav { position: fixed; }
+.nav-progress {
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    opacity: .85;
+}
+.cursor { position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0; transition: opacity .3s ease; }
+.cursor.is-on { opacity: 1; }
+.cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; will-change: transform; }
+.cursor-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--accent); }
+.cursor-ring {
+    width: 28px; height: 28px; margin: -14px 0 0 -14px;
+    border: 1px solid rgba(255, 75, 43, .5);
+    border-radius: 50%;
+    transition: width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), border-color .25s ease, background-color .25s ease;
+}
+.cursor.is-hover .cursor-ring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-color: rgba(255, 75, 43, .95); background: rgba(255, 75, 43, .1); }
+.cursor.is-down .cursor-ring { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+html.has-cursor, html.has-cursor * { cursor: none; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: auto; }
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+
+/* ---------- hero glow ---------- */
+.hero { position: relative; }
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -18vw;
+    right: -6vw;
+    width: 52vw;
+    height: 52vw;
+    max-width: 760px;
+    max-height: 760px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 75, 43, .16), rgba(255, 75, 43, 0) 68%);
+    pointer-events: none;
+    z-index: 0;
+}
+.hero > * { position: relative; z-index: 1; }
+
+/* project card balance: give the words more room, bullets in one column */
+.projects .project { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
+.projects .points { grid-template-columns: 1fr; }
+.projects .project-blurb { max-width: 52ch; }
+@media (min-width: 900px) { .projects .points { columns: 1; } }
+
 </style>
 </head>
 <body>
-<header class="nav" id="top"><div class="nav-inner"><a class="nav-brand" href="#top"><span class="nav-dot" aria-hidden="true"></span><span>Ahmed Saleh</span></a><nav class="nav-links" aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#training">Training</a></nav><a class="nav-cta" href="#contact">Contact</a></div></header><main class="page"><section class="hero"><div class="hero-text"><p class="eyebrow">Cairo, Egypt. Open to relocation to Alexandria</p><h1 class="hero-name"><span class="hero-line">Ahmed</span><span class="hero-line hero-line-2">Saleh</span></h1><p class="hero-role">Back-End Software Engineer (.NET)</p><p class="hero-summary">Computer and Information Science graduate (GPA 3.66/4) and .NET Back-End Software Engineer experienced in building scalable REST APIs and distributed systems with C#, ASP.NET Core, EF Core, Clean Architecture, and CQRS. Hands-on experience with production game back-ends at FunRock and enterprise web applications, with a strong focus on load/integration testing, API security, and writing clean, maintainable, well-tested code.</p><ul class="hero-links"><li><a href="mailto:ahmedsaleh92004@gmail.com">ahmedsaleh92004@gmail.com</a></li><li><a href="https://linkedin.com/in/ahmed-saleh--" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="https://github.com/a7medsale7" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="tel:+201061913274">+201061913274</a></li></ul></div><figure class="hero-portrait"><img src="portrait.jpg" alt="Ahmed Mostafa Saleh in a dark suit holding the HOOK graduation project book in front of the Faculty of Computers and Information building at Kafr El-Sheikh University"/><figcaption>Graduation day at the Faculty of Computers and Information, Kafr El-Sheikh University, holding the HOOK project book.</figcaption></figure></section><section class="section" id="projects"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Projects</h2><p class="section-kicker">Graduation work and shipped products.</p></div><div class="projects"><article class="project"><div class="project-top"><span class="project-num">01</span><h3 class="project-name">HOOK</h3><a class="project-arrow" href="https://hook-web2.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open hook-web2.vercel.app">↗</a></div><p class="project-sub">Sustainable Fishing Ecosystem Platform</p><p class="project-meta">Graduation project, back-end developer · Feb 2026 – Jun 2026</p><ul class="points"><li>Built an ASP.NET Core Web API (Clean Architecture, CQRS/MediatR) serving React web and Flutter mobile clients: trip booking, marketplace, community module with vote-gated complaint escalation, and FishGuard AI, a RAG-based regulation assistant (vector search + LLM API).</li><li>Implemented EF Core + SQL Server with vector-embedding storage, JWT &amp; RBAC, real-time notifications via SignalR + Firebase Cloud Messaging, and xUnit/Moq tests with 70%+ coverage.</li></ul><div class="project-foot"><ul class="stack"><li>.NET 9</li><li>EF Core</li><li>SQL Server</li><li>MediatR</li><li>JWT</li><li>SignalR</li><li>RAG/Vector Search</li><li>Serilog</li><li>xUnit</li><li>React.js</li><li>Flutter</li></ul><a class="project-link" href="https://hook-web2.vercel.app/" target="_blank" rel="noreferrer">hook-web2.vercel.app</a></div></article><article class="project"><div class="project-top"><span class="project-num">02</span><h3 class="project-name">MalaebBooking</h3></div><p class="project-sub">Sports Facilities Booking API</p><p class="project-meta">Feb 2026 – Mar 2026</p><ul class="points"><li>Developed a scalable ASP.NET Core API (Clean Architecture, DDD, Repository/Unit of Work, Result Pattern) for stadium bookings, scheduling, and reservations with Admin/Owner/Player roles.</li><li>Delivered real-time availability, automated background workflows with Hangfire, JWT auth &amp; RBAC, and email notifications via MailKit.</li></ul><div class="project-foot"><ul class="stack"><li>.NET 9</li><li>EF Core</li><li>SQL Server</li><li>JWT</li><li>Hangfire</li><li>MailKit</li><li>Serilog</li></ul></div></article><article class="project"><div class="project-top"><span class="project-num">03</span><h3 class="project-name">Amore Sweets</h3><a class="project-arrow" href="https://amoresweetboutique.runasp.net/" target="_blank" rel="noreferrer" aria-label="Open amoresweetboutique.runasp.net">↗</a></div><p class="project-sub">E-Commerce Web Application</p><p class="project-meta">Apr 2025 – Jun 2025</p><ul class="points"><li>Built a full-stack ASP.NET Core MVC store (Repository/Unit of Work, Service Layer, EF Core Code-First) with ASP.NET Identity RBAC, dynamic product catalog with admin CRUD, shopping cart, checkout with transactional integrity, and admin dashboard.</li></ul><div class="project-foot"><ul class="stack"><li>ASP.NET Core MVC</li><li>EF Core</li><li>ASP.NET Identity</li><li>Razor Views</li><li>Bootstrap</li><li>SQL Server</li></ul><a class="project-link" href="https://amoresweetboutique.runasp.net/" target="_blank" rel="noreferrer">amoresweetboutique.runasp.net</a></div></article></div></section><section class="section" id="experience"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Experience</h2><p class="section-kicker">Production back-ends, games and enterprise systems.</p></div><div class="jobs"><article class="job"><div class="job-side"><h3 class="job-role">Back-End Developer Intern (Games)</h3><p class="job-org">FunRock (remote)</p><p class="job-dates">Nov 2026 – Dec 2026</p></div><div class="job-body"><ul class="points"><li>Fixed game back-end vulnerabilities and bugs in Orleans grains and handlers, including reward double-claiming, unenforced event date windows, and a wager multiplier that could exceed the player balance.</li><li>Resolved validation and building-placement issues and null-reference 500 errors across multiple endpoints.</li><li>Wrote and restructured scenario and penetration tests covering 35+ endpoints/operations (auth, raids, buildings, spins, quests, events, progression).</li><li>Completed and fixed load tests covering 25+ player actions to assess concurrency and server performance under stress.</li><li>Built quest and game-event analytics reports (cohorts and player exodus) in the admin dashboard and fixed admin page issues.</li></ul><ul class="stack"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>PostgreSQL</li><li>Microsoft Orleans</li><li>.NET Aspire</li></ul></div></article><article class="job"><div class="job-side"><h3 class="job-role">.NET Developer Trainee</h3><p class="job-org">i-Fikra Development, Alexandria</p><p class="job-dates">Mar 2026 – Jun 2026</p></div><div class="job-body"><ul class="points"><li>Designed and implemented authentication and role-based authorization in ASP.NET Core for a production web application for the Egyptian Maritime Authority.</li><li>Built REST API endpoints for managing and processing maritime signals.</li><li>Developed a parser that converts legacy signal data into structured JSON, supporting migration from the old system and integration with other modules.</li></ul><ul class="stack"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li><li>Git</li></ul></div></article></div></section><section class="section" id="skills"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Skills</h2><p class="section-kicker">What I work with day to day.</p></div><dl class="skills"><div class="skill"><dt>Languages</dt><dd>C#, SQL, JavaScript, Python, C++, C</dd></div><div class="skill"><dt>Back-End</dt><dd>ASP.NET Core (Web API &amp; MVC), EF Core, LINQ, JWT Auth, SignalR, Hangfire, Microsoft Orleans, .NET Aspire</dd></div><div class="skill"><dt>Databases</dt><dd>SQL Server, PostgreSQL, MySQL, MongoDB, Database Design, Stored Procedures, Indexing</dd></div><div class="skill"><dt>Architecture</dt><dd>Clean Architecture, CQRS &amp; MediatR, SOLID &amp; DI, Modular Monolith, Vertical Slice</dd></div><div class="skill"><dt>Testing</dt><dd>Unit (xUnit, Moq), Integration, Load, Security/Penetration Testing</dd></div><div class="skill"><dt>Tools &amp; Front-End</dt><dd>Git, GitHub, Postman, Swagger, Docker (Basics), Jira, HTML, CSS, Bootstrap, Tailwind CSS</dd></div></dl></section><section class="section" id="training"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Training &amp; certificates</h2><p class="section-kicker">Programmes, contests and coursework.</p></div><div class="training"><article class="cert"><h3 class="cert-title">Back-End Engineer (ASP.NET)</h3><p class="cert-meta">ITI Upskilling &amp; Graduation Project · Feb 2025 – Oct 2025</p><ul class="points"><li>Completed intensive ASP.NET back-end training and graduation project, Jun 2025 – Jul 2025.</li><li>Egyptian Collegiate Programming Contest (ECPC) participant, Sep 2025.</li></ul><ul class="links"><li><a href="https://github.com/a7medsale7/ITI-final-project" target="_blank" rel="noreferrer">Source code</a></li><li><a href="https://drive.google.com/file/d/1PFMbUAKdRxxxtdTsYpQevrvlU_qTNYP_/view?usp=sharing" target="_blank" rel="noreferrer">Upskilling certificate</a></li><li><a href="https://drive.google.com/file/d/19S-mt8R-eVWzL_iJ77y8PSUl0KMAvEzz/view?usp=sharing" target="_blank" rel="noreferrer">ECPC certificate</a></li></ul></article><article class="cert"><h3 class="cert-title">Business Development Intern</h3><p class="cert-meta">Edge (remote) · Oct 2026 – present</p></article><article class="cert"><h3 class="cert-title">Front-End Engineer</h3><p class="cert-meta">career180 · Sep 2024 – Jan 2025</p><ul class="links"><li><a href="https://drive.google.com/file/d/1w2q8Oj2Pb61yyX6jQILAxvvKbjgAWmLF/view" target="_blank" rel="noreferrer">Certificate</a></li></ul></article><article class="cert"><h3 class="cert-title">Orange Digital Center, training program</h3><p class="cert-meta">Orange Digital Center · Sep 2024 – Oct 2024</p><ul class="links"><li><a href="https://drive.google.com/file/d/15vexDFrGWIhdiFZy0F0qrpTXx_zylXxT/view?pli=1" target="_blank" rel="noreferrer">Certificate</a></li></ul></article></div></section><section class="section" id="background"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Education &amp; community</h2><p class="section-kicker">University, volunteering and languages.</p></div><div class="background"><article class="edu"><h3 class="cert-title">Bachelor of Computer and Information Science</h3><p class="cert-meta">Kafr El-Sheikh University · 2022 – 2026 · GPA 3.66/4</p><p class="languages"><span>Spoken languages</span> Arabic (native), English (B2+).</p></article><div class="volunteering"><article class="volunteer"><h3 class="volunteer-title">Organizer &amp; Logistics Team, Techne Summit</h3><p class="volunteer-detail">Annual tech and entrepreneurship event at Bibliotheca Alexandrina, Alexandria.</p><p class="links"><a href="https://drive.google.com/file/d/1npTJdTL370rjxYWrXMx2cQ4uAqONNoTH/view?usp=drive_link" target="_blank" rel="noreferrer">Certificate</a></p></article><article class="volunteer"><h3 class="volunteer-title">Back-End Developer, GDSC Kafr El-Sheikh University</h3><p class="volunteer-detail">2023 to 2024</p></article><article class="volunteer"><h3 class="volunteer-title">Web Developer Volunteer, IEEE Student Club</h3><p class="volunteer-detail">Kafr El-Sheikh University</p></article></div></div></section></main><footer class="contact" id="contact"><p class="eyebrow">Contact</p><a class="contact-mail" href="mailto:ahmedsaleh92004@gmail.com">ahmedsaleh92004@gmail.com</a><ul class="contact-links"><li><a href="tel:+201061913274">+201061913274</a></li><li><a href="https://linkedin.com/in/ahmed-saleh--" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="https://github.com/a7medsale7" target="_blank" rel="noreferrer">GitHub</a></li></ul><p class="contact-note">Content taken from Ahmed’s CV, December 2026. Each link opens the site it names.</p></footer><div class="mobile-bar" id="mobile-bar"><a class="mobile-bar-primary" href="mailto:ahmedsaleh92004@gmail.com">Email me</a><a class="mobile-bar-ghost" href="https://github.com/a7medsale7" target="_blank" rel="noreferrer">GitHub</a></div>
+<header class="nav" id="top"><div class="nav-inner"><a class="nav-brand" href="#top"><span class="nav-dot" aria-hidden="true"></span><span>Ahmed Saleh</span></a><nav class="nav-links" aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#training">Training</a></nav><a class="nav-cta" href="#contact">Contact</a></div></header><main class="page"><section class="hero"><div class="hero-text"><p class="eyebrow">Cairo, Egypt. Open to relocation to Alexandria</p><h1 class="hero-name"><span class="hero-line">Ahmed</span><span class="hero-line hero-line-2">Saleh</span></h1><p class="hero-role">Back-End Software Engineer (.NET)</p><p class="hero-summary">Computer and Information Science graduate (GPA 3.66/4) and .NET Back-End Software Engineer experienced in building scalable REST APIs and distributed systems with C#, ASP.NET Core, EF Core, Clean Architecture, and CQRS. Hands-on experience with production game back-ends at FunRock and enterprise web applications, with a strong focus on load/integration testing, API security, and writing clean, maintainable, well-tested code.</p><ul class="hero-links"><li><a href="mailto:ahmedsaleh92004@gmail.com">ahmedsaleh92004@gmail.com</a></li><li><a href="https://linkedin.com/in/ahmed-saleh--" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="https://github.com/a7medsale7" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="tel:+201061913274">+201061913274</a></li></ul></div><figure class="hero-portrait"><img src="portrait.jpg" alt="Ahmed Mostafa Saleh in a dark suit holding the HOOK graduation project book in front of the Faculty of Computers and Information building at Kafr El-Sheikh University"/><figcaption>Graduation day at the Faculty of Computers and Information, Kafr El-Sheikh University, holding the HOOK project book.</figcaption></figure></section><section class="section" id="projects"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Projects</h2><p class="section-kicker">Graduation work and shipped products.</p></div><div class="projects"><article class="project"><div class="project-media"><img src="hook.jpg" alt="The HOOK site as it appears live" width="1600" height="1000" loading="lazy" decoding="async"/></div><div class="project-body"><div class="project-top"><span class="project-num">01</span><h3 class="project-name">HOOK</h3><a class="project-arrow" href="https://hook-web2.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open hook-web2.vercel.app">↗</a></div><p class="project-sub">Sustainable Fishing Ecosystem Platform</p><p class="project-meta">Graduation project, back-end developer · Feb 2026 – Jun 2026</p><p class="project-blurb">Lets fishing crews publish trips and take bookings, with a marketplace for gear and a community board where problems get escalated to moderators.</p><ul class="points"><li>Built an ASP.NET Core Web API (Clean Architecture, CQRS/MediatR) serving React web and Flutter mobile clients: trip booking, marketplace, community module with vote-gated complaint escalation, and FishGuard AI, a RAG-based regulation assistant (vector search + LLM API).</li><li>Implemented EF Core + SQL Server with vector-embedding storage, JWT &amp; RBAC, real-time notifications via SignalR + Firebase Cloud Messaging, and xUnit/Moq tests with 70%+ coverage.</li></ul><div class="project-foot"><ul class="stack"><li>.NET 9</li><li>EF Core</li><li>SQL Server</li><li>MediatR</li><li>JWT</li><li>SignalR</li><li>RAG/Vector Search</li><li>Serilog</li><li>xUnit</li><li>React.js</li><li>Flutter</li></ul><a class="project-link" href="https://hook-web2.vercel.app/" target="_blank" rel="noreferrer">hook-web2.vercel.app</a></div></div></article><article class="project"><div class="project-media"><div class="project-media-empty"><span class="project-media-dot" aria-hidden="true"></span><p class="project-media-title">No live preview</p><p class="project-media-note">The site’s security certificate has expired, so its pages can’t be opened safely to capture. The API is described below.</p></div></div><div class="project-body"><div class="project-top"><span class="project-num">02</span><h3 class="project-name">MalaebBooking</h3></div><p class="project-sub">Sports Facilities Booking API</p><p class="project-meta">Feb 2026 – Mar 2026</p><p class="project-blurb">A booking API for sports facilities: owners publish their pitches and courts, players reserve slots, and background jobs keep availability and email confirmations in step.</p><ul class="points"><li>Developed a scalable ASP.NET Core API (Clean Architecture, DDD, Repository/Unit of Work, Result Pattern) for stadium bookings, scheduling, and reservations with Admin/Owner/Player roles.</li><li>Delivered real-time availability, automated background workflows with Hangfire, JWT auth &amp; RBAC, and email notifications via MailKit.</li></ul><div class="project-foot"><ul class="stack"><li>.NET 9</li><li>EF Core</li><li>SQL Server</li><li>JWT</li><li>Hangfire</li><li>MailKit</li><li>Serilog</li></ul></div></div></article><article class="project"><div class="project-media"><img src="amore.jpg" alt="The Amore Sweets site as it appears live" width="1600" height="1000" loading="lazy" decoding="async"/></div><div class="project-body"><div class="project-top"><span class="project-num">03</span><h3 class="project-name">Amore Sweets</h3><a class="project-arrow" href="https://amoresweetboutique.runasp.net/" target="_blank" rel="noreferrer" aria-label="Open amoresweetboutique.runasp.net">↗</a></div><p class="project-sub">E-Commerce Web Application</p><p class="project-meta">Apr 2025 – Jun 2025</p><p class="project-blurb">An online shop for a sweets boutique: a public catalogue, cart and checkout, and an admin area where the owner manages products and orders.</p><ul class="points"><li>Built a full-stack ASP.NET Core MVC store (Repository/Unit of Work, Service Layer, EF Core Code-First) with ASP.NET Identity RBAC, dynamic product catalog with admin CRUD, shopping cart, checkout with transactional integrity, and admin dashboard.</li></ul><div class="project-foot"><ul class="stack"><li>ASP.NET Core MVC</li><li>EF Core</li><li>ASP.NET Identity</li><li>Razor Views</li><li>Bootstrap</li><li>SQL Server</li></ul><a class="project-link" href="https://amoresweetboutique.runasp.net/" target="_blank" rel="noreferrer">amoresweetboutique.runasp.net</a></div></div></article></div></section><section class="section" id="experience"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Experience</h2><p class="section-kicker">Production back-ends, games and enterprise systems.</p></div><div class="jobs"><article class="job"><div class="job-side"><h3 class="job-role">Back-End Developer Intern (Games)</h3><p class="job-org">FunRock (remote)</p><p class="job-dates">Nov 2026 – Dec 2026</p></div><div class="job-body"><ul class="points"><li>Fixed game back-end vulnerabilities and bugs in Orleans grains and handlers, including reward double-claiming, unenforced event date windows, and a wager multiplier that could exceed the player balance.</li><li>Resolved validation and building-placement issues and null-reference 500 errors across multiple endpoints.</li><li>Wrote and restructured scenario and penetration tests covering 35+ endpoints/operations (auth, raids, buildings, spins, quests, events, progression).</li><li>Completed and fixed load tests covering 25+ player actions to assess concurrency and server performance under stress.</li><li>Built quest and game-event analytics reports (cohorts and player exodus) in the admin dashboard and fixed admin page issues.</li></ul><ul class="stack"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>PostgreSQL</li><li>Microsoft Orleans</li><li>.NET Aspire</li></ul></div></article><article class="job"><div class="job-side"><h3 class="job-role">.NET Developer Trainee</h3><p class="job-org">i-Fikra Development, Alexandria</p><p class="job-dates">Mar 2026 – Jun 2026</p></div><div class="job-body"><ul class="points"><li>Designed and implemented authentication and role-based authorization in ASP.NET Core for a production web application for the Egyptian Maritime Authority.</li><li>Built REST API endpoints for managing and processing maritime signals.</li><li>Developed a parser that converts legacy signal data into structured JSON, supporting migration from the old system and integration with other modules.</li></ul><ul class="stack"><li>C#</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li><li>Git</li></ul></div></article></div></section><section class="section" id="skills"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Skills</h2><p class="section-kicker">What I work with day to day.</p></div><dl class="skills"><div class="skill"><dt>Languages</dt><dd>C#, SQL, JavaScript, Python, C++, C</dd></div><div class="skill"><dt>Back-End</dt><dd>ASP.NET Core (Web API &amp; MVC), EF Core, LINQ, JWT Auth, SignalR, Hangfire, Microsoft Orleans, .NET Aspire</dd></div><div class="skill"><dt>Databases</dt><dd>SQL Server, PostgreSQL, MySQL, MongoDB, Database Design, Stored Procedures, Indexing</dd></div><div class="skill"><dt>Architecture</dt><dd>Clean Architecture, CQRS &amp; MediatR, SOLID &amp; DI, Modular Monolith, Vertical Slice</dd></div><div class="skill"><dt>Testing</dt><dd>Unit (xUnit, Moq), Integration, Load, Security/Penetration Testing</dd></div><div class="skill"><dt>Tools &amp; Front-End</dt><dd>Git, GitHub, Postman, Swagger, Docker (Basics), Jira, HTML, CSS, Bootstrap, Tailwind CSS</dd></div></dl><aside class="sf" aria-labelledby="sf-title"><div class="sf-head"><p class="sf-tag"><span class="sf-dot" aria-hidden="true"></span>Salesforce</p><h3 class="sf-title" id="sf-title">Salesforce Trailhead Ranger</h3><p class="sf-note">100+ Trailhead badges across administration, data security, flow automation, Apex and LWC.</p><a class="sf-link" href="https://www.salesforce.com/trailblazer/auha98i9glz80dgkmf" target="_blank" rel="noreferrer">Trailhead profile ↗</a></div><dl class="sf-skills"><div class="sf-skill"><dt>Administration</dt><dd>Data modelling, formulas &amp; validation rules, Flow Builder (record-triggered, screen, scheduled), approval processes, data management, reports &amp; dashboards, Lightning App Builder</dd></div><div class="sf-skill"><dt>Security &amp; access</dt><dd>Object and field-level security, profiles &amp; permission sets, permission set groups</dd></div><div class="sf-skill"><dt>Development</dt><dd>Apex basics &amp; triggers, SOQL &amp; SOSL, Lightning Web Components, asynchronous &amp; automation concepts</dd></div></dl></aside></section><section class="section" id="training"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Training &amp; certificates</h2><p class="section-kicker">Programmes, contests and coursework.</p></div><div class="training"><article class="cert"><h3 class="cert-title">Back-End Engineer (ASP.NET)</h3><p class="cert-meta">ITI Upskilling &amp; Graduation Project · Feb 2025 – Oct 2025</p><ul class="points"><li>Completed intensive ASP.NET back-end training and graduation project, Jun 2025 – Jul 2025.</li><li>Egyptian Collegiate Programming Contest (ECPC) participant, Sep 2025.</li></ul><ul class="links"><li><a href="https://github.com/a7medsale7/ITI-final-project" target="_blank" rel="noreferrer">Source code</a></li><li><a href="https://drive.google.com/file/d/1PFMbUAKdRxxxtdTsYpQevrvlU_qTNYP_/view?usp=sharing" target="_blank" rel="noreferrer">Upskilling certificate</a></li><li><a href="https://drive.google.com/file/d/19S-mt8R-eVWzL_iJ77y8PSUl0KMAvEzz/view?usp=sharing" target="_blank" rel="noreferrer">ECPC certificate</a></li></ul></article><article class="cert"><h3 class="cert-title">Business Development Intern</h3><p class="cert-meta">Edge (remote) · Oct 2026 – present</p></article><article class="cert"><h3 class="cert-title">Front-End Engineer</h3><p class="cert-meta">career180 · Sep 2024 – Jan 2025</p><ul class="links"><li><a href="https://drive.google.com/file/d/1w2q8Oj2Pb61yyX6jQILAxvvKbjgAWmLF/view" target="_blank" rel="noreferrer">Certificate</a></li></ul></article><article class="cert"><h3 class="cert-title">Orange Digital Center, training program</h3><p class="cert-meta">Orange Digital Center · Sep 2024 – Oct 2024</p><ul class="links"><li><a href="https://drive.google.com/file/d/15vexDFrGWIhdiFZy0F0qrpTXx_zylXxT/view?pli=1" target="_blank" rel="noreferrer">Certificate</a></li></ul></article></div></section><section class="section" id="background"><div class="section-head"><span class="section-rule" aria-hidden="true"></span><h2 class="section-title">Education &amp; community</h2><p class="section-kicker">University, volunteering and languages.</p></div><div class="background"><article class="edu"><h3 class="cert-title">Bachelor of Computer and Information Science</h3><p class="cert-meta">Kafr El-Sheikh University · 2022 – 2026 · GPA 3.66/4</p><p class="languages"><span>Spoken languages</span> Arabic (native), English (B2+).</p></article><div class="volunteering"><article class="volunteer"><h3 class="volunteer-title">Organizer &amp; Logistics Team, Techne Summit</h3><p class="volunteer-detail">Annual tech and entrepreneurship event at Bibliotheca Alexandrina, Alexandria.</p><p class="links"><a href="https://drive.google.com/file/d/1npTJdTL370rjxYWrXMx2cQ4uAqONNoTH/view?usp=drive_link" target="_blank" rel="noreferrer">Certificate</a></p></article><article class="volunteer"><h3 class="volunteer-title">Back-End Developer, GDSC Kafr El-Sheikh University</h3><p class="volunteer-detail">2023 to 2024</p></article><article class="volunteer"><h3 class="volunteer-title">Web Developer Volunteer, IEEE Student Club</h3><p class="volunteer-detail">Kafr El-Sheikh University</p></article></div></div></section></main><footer class="contact" id="contact"><p class="eyebrow">Contact</p><a class="contact-mail" href="mailto:ahmedsaleh92004@gmail.com">ahmedsaleh92004@gmail.com</a><ul class="contact-links"><li><a href="tel:+201061913274">+201061913274</a></li><li><a href="https://linkedin.com/in/ahmed-saleh--" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="https://github.com/a7medsale7" target="_blank" rel="noreferrer">GitHub</a></li></ul><p class="contact-note">Content taken from Ahmed’s CV, December 2026. Each link opens the site it names.</p></footer><div class="mobile-bar" id="mobile-bar"><a class="mobile-bar-primary" href="mailto:ahmedsaleh92004@gmail.com">Email me</a><a class="mobile-bar-ghost" href="https://github.com/a7medsale7" target="_blank" rel="noreferrer">GitHub</a></div>
 <script>
 (function () {
     var root = document.documentElement;
@@ -608,6 +749,56 @@ button:focus-visible {
     window.addEventListener('resize', onScrollSweep, { passive: true });
     sweep();
     setTimeout(function () { if (!document.querySelector('.is-in')) { items.forEach(function (el) { el.classList.add('is-in'); }); } }, 2000);
+
+    /* scroll progress */
+    var prog = document.createElement('span');
+    prog.className = 'nav-progress';
+    if (nav) nav.appendChild(prog);
+    function paintProgress() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var y = window.scrollY || window.pageYOffset;
+        var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        prog.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    window.addEventListener('scroll', paintProgress, { passive: true });
+    window.addEventListener('resize', paintProgress, { passive: true });
+    paintProgress();
+
+    /* custom cursor */
+    try {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            var cur = document.createElement('div');
+            cur.className = 'cursor';
+            cur.setAttribute('aria-hidden', 'true');
+            var ring = document.createElement('span'); ring.className = 'cursor-ring';
+            var dot = document.createElement('span'); dot.className = 'cursor-dot';
+            cur.appendChild(ring); cur.appendChild(dot);
+            document.body.appendChild(cur);
+            root.classList.add('has-cursor');
+            var tx = -100, ty = -100, rx = -100, ry = -100, started = false;
+            window.addEventListener('mousemove', function (e) {
+                tx = e.clientX; ty = e.clientY;
+                if (!started) { started = true; rx = tx; ry = ty; cur.classList.add('is-on'); }
+                dot.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0)';
+            }, { passive: true });
+            (function follow() {
+                rx += (tx - rx) * 0.2; ry += (ty - ry) * 0.2;
+                ring.style.transform = 'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0)';
+                requestAnimationFrame(follow);
+            })();
+            var hot = 'a, button, input, textarea, select, label, .project, .skill, .cert';
+            document.addEventListener('mouseover', function (e) {
+                if (e.target.closest && e.target.closest(hot)) cur.classList.add('is-hover');
+            }, { passive: true });
+            document.addEventListener('mouseout', function (e) {
+                if (e.target.closest && e.target.closest(hot)) cur.classList.remove('is-hover');
+            }, { passive: true });
+            document.addEventListener('mousedown', function () { cur.classList.add('is-down'); }, { passive: true });
+            document.addEventListener('mouseup', function () { cur.classList.remove('is-down'); }, { passive: true });
+            document.documentElement.addEventListener('mouseleave', function () { cur.classList.remove('is-on'); });
+            document.documentElement.addEventListener('mouseenter', function () { if (started) cur.classList.add('is-on'); });
+        }
+    } catch (e) {}
 })();
 </script>
 </body>
